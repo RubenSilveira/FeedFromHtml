@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyProduct("FeedFromHtml")]
 [assembly: Guid("5B13DC7A-3BFD-419B-91A8-591D07E3C87A")]
 
-[assembly: AssemblyVersion("1.23.12.6")]
+[assembly: AssemblyVersion("4.26.4.11")]
 
 namespace FeedFromHtml;
 

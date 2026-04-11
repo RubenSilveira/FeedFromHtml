@@ -34,12 +34,12 @@ public class InCodeFeedConfigProvider : IFeedConfigProvider
                 "Language": "pt-pt",
                 "Ttl": 240,
                 "ImageUrl": "https://radiolumena.com/wp-content/uploads/2023/07/RADIO-LUMENA_TOP_SITE.png",
-                "XPathArticlesContainer": "(//article[contains(@class,'post')])",
-                "XPathTitleContainer": "div/h3[contains(@class,'news-title')]/a[@href]",
-                "XPathHrefContainer": "div/h3[contains(@class,'news-title')]/a[@href]",
+                "XPathArticlesContainer": "(//div[contains(@class,'newsx-posts-feed')]/article[contains(@class,'post')])",
+                "XPathTitleContainer": "div/div[contains(@class,'newsx-grid-title')]/h4/a[@href]",
+                "XPathHrefContainer": "div/div[contains(@class,'newsx-grid-title')]/h4/a[@href]",
                 "XPathDescriptionComponents": [
-                    "figure/a/img",
-                    "div/div[contains(@class,'news-block-content')]"
+                    "div/a/img",
+                    "div/div[contains(@class,'newsx-grid-excerpt')]/p"
                 ]
             }
         """
