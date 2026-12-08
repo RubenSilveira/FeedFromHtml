@@ -16,18 +16,35 @@ No installation package is provided. Build and deploy at will.
 
 ## Development / Build
 
-Developed on macOS x86-64 and Linux x86-64 using Visual Studio Code:
-- Framework:
-	- .NET 10.0 SDK.
-- Extensions:
-	- .NET Install Tool (ms-dotnettools.vscode-dotnet-runtime);
-	- C# (ms-dotnettools.csharp);
-	- C# Dev Kit (ms-dotnettools.csdevkit);
-	- IntelliCode for c# Dev Kit (ms-dotnettools.vscodeintellicode-csharp).
-- Dependencies:
-	- [HtmlAgilityPack](https://html-agility-pack.net).
+Developed on Windows-x86-64 using Visual Studio Code.
 
-Tested on Linux via Azure App Service.
+Setup your build environment:
+
+```cmd
+REM Install .NET Framework 10 SDK and default NuGet source
+winget install Microsoft.DotNet.SDK.10
+dotnet nuget add source https://api.nuget.org/v3/index.json --name nuget.org
+dotnet nuget enable source nuget.org
+
+REM Install the IDE plus extensions (.NET Install Tool, C# and C# Dev Kit)
+winget install Microsoft.VisualStudioCode
+code --install-extension ms-dotnettools.vscode-dotnet-runtime
+code --install-extension ms-dotnettools.csharp
+code --install-extension ms-dotnettools.csdevkit
+
+REM Install source control and get the sources
+winget install Git.Git
+git clone https://github.com/RubenSilveira/FeedFromHtml.git
+
+REM Start VS Code
+code ./FeedFromHtml/
+```
+
+Dependencies:
+- [HtmlAgilityPack](https://html-agility-pack.net);
+- [Serilog](https://serilog.net).
+
+OCI pre-packaging task provided - for registry-less build & run on the server. Currently running on Linux-ARM64 via unprivileged Podman systemd service.
 
 ## To Do
 - Config from database;
@@ -43,18 +60,25 @@ Published under [The MIT License](https://github.com/RubenSilveira/FeedFromHtml/
 
 ## Changelog
 
+### v5 (2026-12-08)
+	Features:
+	- Global: Adopted Serilog
+	- Build: Added OCI pre-packaging task
+	Updates:
+	- HtmlAgilityPack version bumped to 1.13.1
+
 ### v4 (2026-04-11)
 	Bugs:
 	- Feeds: Corrected sample feed source mapping
 	Updates:
-	- Updated .NET from 8.0 to 10.0
-	- Updated HtmlAgilityPack to 1.12.4
+	- .NET version bumped to 10.0
+	- HtmlAgilityPack version bumped to 1.12.4
 
 ### v3 (2025-03-09)
 	Bugs:
 	- RSS: Correctly decode HTML entities
 	Updates:
-	- Updated HtmlAgilityPack to 1.11.74
+	- HtmlAgilityPack version bumped to 1.11.74
 
 ### v2 (2023-12-06)
 	Features:

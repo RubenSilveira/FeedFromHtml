@@ -14,14 +14,14 @@ public class RssModel(ILogger<RssModel> _logger, IFeedConfigProvider _feedConfig
     {
         try
         {
-            logger.LogInformation($"Received {Request.Method} request for feed {feedId}");
+            logger.LogDebug($"Received {Request.Method} request for feed {feedId}");
 
             Response.Clear();
 
             FeedConfig? feedConfig = feedConfigProvider.GetFeedConfig(feedId);
             if (null == feedConfig)
             {
-                logger.LogWarning($"Feed {feedId} isn't recognized");
+                logger.LogDebug($"Feed {feedId} isn't recognized");
                 return NotFound();
             }
 
@@ -36,7 +36,7 @@ public class RssModel(ILogger<RssModel> _logger, IFeedConfigProvider _feedConfig
                 return StatusCode((int) HttpStatusCode.ServiceUnavailable);
             }
 
-            logger.LogInformation($"Returning feed {feedId} to client - {result.Length} bytes");
+            logger.LogInformation($"Returning feed {feedId} in {result.Length:N0} bytes");
 
             return base.File(result, "text/xml; charset=utf-8");
         }

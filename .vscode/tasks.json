@@ -1,0 +1,72 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "build",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"${workspaceFolder}/FeedFromHtml/FeedFromHtml.csproj",
+				"-property:GenerateFullPaths=true",
+				"-consoleloggerparameters:NoSummary"
+			],
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		},
+		{
+			"label": "Publish (linux-arm64)",
+			"type": "shell",
+			"command": "dotnet",
+			"args": [
+				"publish",
+				"FeedFromHtml/FeedFromHtml.csproj",
+				"-c",
+				"Release",
+				"-r",
+				"linux-arm64",
+				"--self-contained",
+				"false",
+				"-o",
+				"publish/linux-arm64/publish"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": {
+				"kind": "none",
+				"isDefault": false
+			}
+		},
+		{
+			"label": "Pre-Package for OCI Build (linux-arm64)",
+			"dependsOn": "Publish (linux-arm64)",
+			"type": "shell",
+			"command": "tar",
+			"args": [
+				"--owner=0",
+				"--group=0",
+				"-czf",
+				"${cwd}/publish/FeedFromHtml-linux-arm64.tar.gz",
+				"-C",
+				"${cwd}",
+				"Dockerfile",
+				"podman-build-linux-arm64.sh",
+				"-C",
+				"${cwd}/publish/linux-arm64",
+				"publish"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+			],
+			"group": {
+				"kind": "none",
+				"isDefault": false
+			}
+		}
+	]
+}
